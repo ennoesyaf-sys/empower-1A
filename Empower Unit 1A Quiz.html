@@ -1,0 +1,575 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Empower Unit 1A Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one centred column, section headings with a running score, one card per question. */
+:root {
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --fg: #14213D;
+  --muted: #566078;
+  --line: #D9DEE9;
+  --navy: #14284B;
+  --accent: #C2500A;
+  --on-accent: #FFFFFF;
+  --accent-tint: #FCEBDD;
+  --good: #1D7A46;
+  --good-tint: #E1F3E8;
+  --bad: #B3261E;
+  --bad-tint: #FBE6E4;
+  --hint-tint: #FFF6D6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1523;
+    --surface: #172033;
+    --fg: #E8ECF5;
+    --muted: #A3ADC2;
+    --line: #2A3550;
+    --navy: #8FB0F0;
+    --accent: #F28A3F;
+    --on-accent: #1B1206;
+    --accent-tint: #3A2616;
+    --good: #5FD18B;
+    --good-tint: #163626;
+    --bad: #FF9A92;
+    --bad-tint: #3C1B1A;
+    --hint-tint: #3A3414;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1523;
+  --surface: #172033;
+  --fg: #E8ECF5;
+  --muted: #A3ADC2;
+  --line: #2A3550;
+  --navy: #8FB0F0;
+  --accent: #F28A3F;
+  --on-accent: #1B1206;
+  --accent-tint: #3A2616;
+  --good: #5FD18B;
+  --good-tint: #163626;
+  --bad: #FF9A92;
+  --bad-tint: #3C1B1A;
+  --hint-tint: #3A3414;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+header { display: flex; flex-direction: column; gap: 14px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 1.1;
+  margin: 0;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.rule { margin: 0; color: var(--muted); font-size: 15px; }
+.who { display: flex; flex-direction: column; gap: 6px; }
+.who label { font-size: 14px; font-weight: 600; }
+.who input { font: inherit; padding: 10px 12px; min-height: 44px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); max-width: 100%; }
+.who input.need { border-color: var(--bad); }
+.who .msg { margin: 0; font-size: 13px; color: var(--bad); }
+.sendrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.sendstatus { margin: 0; font-size: 15px; font-weight: 600; }
+.meter { display: flex; flex-direction: column; gap: 6px; }
+.meter-top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
+
+section { display: flex; flex-direction: column; gap: 12px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h2 { font-family: var(--font-display); font-size: 20px; margin: 0; color: var(--navy); }
+.sec-score { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.q {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.q-prompt { margin: 0; display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.q-num { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+.q-text { min-width: 0; overflow-wrap: anywhere; }
+.q-sub { margin: -4px 0 0 0; color: var(--muted); font-size: 14px; }
+
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit;
+  text-align: left;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); }
+.opt:disabled { cursor: default; }
+.opt.is-good { border-color: var(--good); background: var(--good-tint); }
+.opt.is-bad { border-color: var(--bad); background: var(--bad-tint); }
+.tag { font-size: 13px; font-weight: 600; flex: none; }
+.is-good .tag { color: var(--good); }
+.is-bad .tag { color: var(--bad); }
+
+.gap {
+  font: inherit;
+  width: 11ch;
+  min-width: 8ch;
+  max-width: 100%;
+  padding: 6px 10px;
+  margin-inline: 4px;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 4px 4px 0 0;
+  background: var(--accent-tint);
+  color: var(--fg);
+}
+.gap:disabled { opacity: 1; color: var(--fg); }
+.gap.is-good { border-bottom-color: var(--good); background: var(--good-tint); }
+.gap.is-bad { border-bottom-color: var(--bad); background: var(--bad-tint); }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.hint { margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--hint-tint); font-size: 14px; }
+.fb { padding: 12px 14px; border-radius: 6px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+.fb.is-good { background: var(--good-tint); }
+.fb.is-bad { background: var(--bad-tint); }
+.fb-status { font-weight: 700; }
+.is-good > .fb-status { color: var(--good); }
+.is-bad > .fb-status { color: var(--bad); }
+.fb p { margin: 0; }
+
+.result {
+  background: var(--navy);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.result h2 { color: inherit; }
+.big { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 10vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+.result ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.result li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 6px; }
+.result .btn { align-self: flex-start; background: var(--bg); color: var(--navy); border-color: var(--bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .result { background: #1E3157; color: #E8ECF5; }
+  :root:not([data-theme="light"]) .result .btn { background: #E8ECF5; color: #14284B; border-color: #E8ECF5; }
+}
+:root[data-theme="dark"] .result { background: #1E3157; color: #E8ECF5; }
+:root[data-theme="dark"] .result .btn { background: #E8ECF5; color: #14284B; border-color: #E8ECF5; }
+
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <span class="kicker">Empower Starter · Unit 1A</span>
+    <h1>I’m from Mexico</h1>
+    <p class="rule">Grammar: be with I / you / we. Vocabulary: countries. One point per question, half a point if you use the hint.</p>
+    <div class="who">
+      <label for="student-name">Your name</label>
+      <input id="student-name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Camila Santos">
+      <p class="msg" id="name-msg" hidden>Write your name first.</p>
+    </div>
+    <div class="meter" aria-live="polite">
+      <div class="meter-top"><span id="progress-text">0 of 0 answered</span><span id="score-text">Score 0 / 0</span></div>
+      <div class="bar"><span id="bar-fill"></span></div>
+    </div>
+  </header>
+
+  <div id="quiz" class="wrap-inner" style="display:flex;flex-direction:column;gap:28px;"></div>
+
+  <div id="result" class="result" hidden>
+    <h2>Your result</h2>
+    <div class="big" id="result-total"></div>
+    <ul id="result-list"></ul>
+    <p class="sendstatus" id="send-status"></p>
+    <div class="sendrow">
+      <button class="btn" id="copy-result" type="button">Copy result</button>
+      <a class="btn" id="wa-link" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--bg);color:var(--navy);border-color:var(--bg);">Send by WhatsApp</a>
+    </div>
+    <button class="btn" id="restart" type="button">Try again</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var SECTIONS = [
+    { name: "be: I / you / we", items: [
+      { type: "gap", q: "Hi, ___ Kelly.", answers: ["i'm", "i am"], show: "I’m (I am)",
+        hint: "Short form of I am.", why: "I + am becomes I’m." },
+      { type: "mc", q: "We ___ from Spain.", options: ["’m", "’re", "’s"], answer: 1,
+        hint: "Which verb goes with we?", why: "We are becomes We’re." },
+      { type: "gap", q: "How ___ you?", answers: ["are"], show: "are",
+        hint: "The verb be with you.", why: "How are you? You + are." },
+      { type: "mc", q: "“Are you a student?” Choose the short answer.", options: ["Yes, I am.", "Yes, I’m.", "Yes, I do."], answer: 0,
+        hint: "Repeat the verb from the question.", why: "Short yes answer: Yes, I am. We don’t say Yes, I’m." },
+      { type: "mc", q: "Which question is correct?", options: ["You are from Spain?", "Are you from Spain?", "Are from Spain you?"], answer: 1,
+        hint: "The verb comes first.", why: "Question order: Are + you + from Spain?" },
+      { type: "gap", q: "___ I OK?", answers: ["am"], show: "Am",
+        hint: "The verb be with I.", why: "Am I OK? I + am." }
+    ]},
+    { name: "Negative sentences", items: [
+      { type: "gap", q: "We’re from Brazil. → We ___ from Brazil.", answers: ["aren't", "are not", "'re not"], show: "aren’t (are not)",
+        hint: "Make it negative.", why: "We are not = We aren’t." },
+      { type: "mc", q: "Which sentence is correct?", options: ["I amn’t from Italy.", "I’m not from Italy.", "I not am from Italy."], answer: 1,
+        hint: "Use the short form I’m.", why: "I am not = I’m not. We don’t say amn’t." },
+      { type: "mc", q: "“Are you Eric?” “No, I ___.”", options: ["’m not", "aren’t", "don’t"], answer: 0,
+        hint: "The subject is I.", why: "I am not = I’m not." },
+      { type: "mc", q: "Kelly says: “I’m not a student. I’m your teacher!” Who is Kelly?", options: ["A student", "A teacher"], answer: 1,
+        hint: "Read what Kelly says to Berkay.", why: "Kelly is a teacher." }
+    ]},
+    { name: "Greetings", items: [
+      { type: "mc", q: "“How are you?”", options: ["I’m Camila.", "Fine, thanks.", "Nice to meet you."], answer: 1,
+        hint: "Tell how you feel.", why: "Fine, thanks. answers How are you?" },
+      { type: "mc", q: "“What’s your name?”", options: ["I’m Camila.", "I’m fine.", "I’m from Spain."], answer: 0,
+        hint: "Say your name.", why: "I’m + your name." }
+    ]},
+    { name: "Countries", items: [
+      { type: "gap", q: "Istanbul and Ankara are in ___.", answers: ["turkey"], show: "Turkey",
+        hint: "Starts with T.", why: "Istanbul and Ankara are cities in Turkey." },
+      { type: "mc", q: "Rio de Janeiro and São Paulo are in ___.", options: ["Brazil", "Spain", "Mexico"], answer: 0,
+        hint: "Look at the map in your book.", why: "Both cities are in Brazil." },
+      { type: "mc", q: "Kyoto and Tokyo are in ___.", options: ["China", "Japan", "Turkey"], answer: 1,
+        hint: "Starts with J.", why: "Kyoto and Tokyo are in Japan." },
+      { type: "gap", q: "Los Angeles and New York are in the ___.", answers: ["usa", "united states", "us"], show: "USA (United States)",
+        hint: "Three letters.", why: "Los Angeles and New York are in the USA." },
+      { type: "gap", q: "Mexico City and Puebla are in ___.", answers: ["mexico"], show: "Mexico",
+        hint: "Same name as the first city.", why: "Mexico City and Puebla are in Mexico." },
+      { type: "mc", q: "London and Manchester are in the ___.", options: ["USA", "UK", "Brazil"], answer: 1,
+        hint: "United Kingdom.", why: "London and Manchester are in the UK." }
+    ]},
+    { name: "Our group", items: [
+      { type: "mc", q: "Who is from Istanbul?", options: ["Berkay", "Kelly", "Harumi"], answer: 0,
+        hint: "Look for the city in the chat.", why: "Berkay is from Istanbul, in Turkey." },
+      { type: "mc", q: "Where is Li now?", options: ["Beijing", "Shanghai", "Tokyo"], answer: 1,
+        hint: "Li is from Beijing, but not now.", why: "Li is a student in Shanghai." },
+      { type: "mc", q: "Who is a teacher in London?", options: ["Vilma", "Harumi", "Michael"], answer: 2,
+        hint: "Find the word teacher.", why: "Michael is from London. He’s a teacher." },
+      { type: "gap", q: "Pablo is from ___, in Spain.", answers: ["barcelona"], show: "Barcelona",
+        hint: "A big city in Spain, not Madrid.", why: "Pablo: “I’m from Barcelona.”" }
+    ]}
+  ];
+
+  var ITEMS = [];
+  SECTIONS.forEach(function (s, si) {
+    s.items.forEach(function (it) { it.sec = si; ITEMS.push(it); });
+  });
+  var state = ITEMS.map(function () { return { sel: null, checked: false, hint: false, points: 0 }; });
+
+  var quiz = document.getElementById("quiz");
+  var resultBox = document.getElementById("result");
+  var nameInput = document.getElementById("student-name");
+  var sent = false;
+  function nameVal() { return nameInput.value.trim(); }
+  nameInput.addEventListener("input", function () {
+    if (nameVal()) { nameInput.classList.remove("need"); document.getElementById("name-msg").hidden = true; }
+  });
+  function resultText(score) {
+    return "Empower Unit 1A Quiz\nName: " + nameVal() + "\nScore: " + fmt(score) + " / " + ITEMS.length;
+  }
+  async function sendResult(score) {
+    var st = document.getElementById("send-status");
+    st.textContent = "Sending…";
+    try {
+      var db = await window.claude.use("db");
+      var user = await window.claude.use("user");
+      if (!db || !user) throw new Error("no db");
+      var id = await user.id();
+      await db.collection("results").doc(id).set({
+        name: nameVal(), score: score, total: ITEMS.length,
+        sections: SECTIONS.map(function (s, si) { return { name: s.name, got: secGot(si) }; }),
+        at: new Date().toISOString()
+      });
+      sent = true;
+      st.textContent = "Score sent to your teacher ✓";
+    } catch (e) {
+      st.textContent = "Could not send automatically. Use Copy result or WhatsApp below.";
+    }
+  }
+  function secGot(si) {
+    var g = 0;
+    ITEMS.forEach(function (it, i) { if (it.sec === si) g += state[i].points; });
+    return g;
+  }
+  document.getElementById("copy-result").addEventListener("click", function () {
+    var btn = this, t = resultText(currentScore());
+    function done(ok) { btn.textContent = ok ? "Copied ✓" : "Select and copy manually"; setTimeout(function () { btn.textContent = "Copy result"; }, 2000); }
+    try { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+  });
+  function currentScore() {
+    var s = 0;
+    state.forEach(function (x) { s += x.points; });
+    return s;
+  }
+
+  function norm(s) {
+    return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmt(n) { return (Math.round(n * 2) / 2).toString(); }
+
+  function build() {
+    quiz.innerHTML = "";
+    var n = 0;
+    SECTIONS.forEach(function (s, si) {
+      var sec = el("section");
+      var head = el("div", "sec-head");
+      head.appendChild(el("h2", null, s.name));
+      var sc = el("span", "sec-score", "");
+      sc.id = "sec-score-" + si;
+      head.appendChild(sc);
+      sec.appendChild(head);
+      s.items.forEach(function (it) {
+        var i = ITEMS.indexOf(it);
+        n += 1;
+        sec.appendChild(buildQ(it, i, n));
+      });
+      quiz.appendChild(sec);
+    });
+    updateMeter();
+  }
+
+  function buildQ(it, i, num) {
+    var card = el("div", "q");
+    card.id = "q-" + i;
+    var p = el("p", "q-prompt");
+    p.appendChild(el("span", "q-num", num + "."));
+    var txt = el("span", "q-text");
+    if (it.type === "gap") {
+      var parts = it.q.split("___");
+      txt.appendChild(document.createTextNode(parts[0]));
+      var input = document.createElement("input");
+      input.type = "text";
+      input.id = "in-" + i;
+      input.className = "gap";
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+      input.setAttribute("aria-label", "Your answer for question " + num);
+      input.addEventListener("input", function () {
+        document.getElementById("check-" + i).disabled = input.value.trim() === "";
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && input.value.trim() !== "" && !state[i].checked) check(i);
+      });
+      txt.appendChild(input);
+      txt.appendChild(document.createTextNode(parts[1] || ""));
+    } else {
+      txt.textContent = it.q;
+    }
+    p.appendChild(txt);
+    card.appendChild(p);
+
+    if (it.type === "mc") {
+      var opts = el("div", "opts");
+      it.options.forEach(function (o, k) {
+        var b = el("button", "opt");
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        b.dataset.k = k;
+        b.appendChild(el("span", null, o));
+        b.appendChild(el("span", "tag", ""));
+        b.addEventListener("click", function () {
+          if (state[i].checked) return;
+          state[i].sel = k;
+          Array.prototype.forEach.call(opts.children, function (c) {
+            c.setAttribute("aria-pressed", String(c === b));
+          });
+          document.getElementById("check-" + i).disabled = false;
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+    }
+
+    var actions = el("div", "actions");
+    var checkBtn = el("button", "btn", "Check");
+    checkBtn.type = "button";
+    checkBtn.id = "check-" + i;
+    checkBtn.disabled = true;
+    checkBtn.addEventListener("click", function () { check(i); });
+    var hintBtn = el("button", "btn ghost", "Hint");
+    hintBtn.type = "button";
+    hintBtn.id = "hint-btn-" + i;
+    hintBtn.addEventListener("click", function () { showHint(i); });
+    actions.appendChild(checkBtn);
+    actions.appendChild(hintBtn);
+    card.appendChild(actions);
+
+    var hint = el("p", "hint", "Hint: " + it.hint);
+    hint.id = "hint-" + i;
+    hint.hidden = true;
+    card.appendChild(hint);
+
+    var fb = el("div", "fb");
+    fb.id = "fb-" + i;
+    fb.hidden = true;
+    card.appendChild(fb);
+    return card;
+  }
+
+  function showHint(i) {
+    if (state[i].checked) return;
+    state[i].hint = true;
+    document.getElementById("hint-" + i).hidden = false;
+    document.getElementById("hint-btn-" + i).disabled = true;
+  }
+
+  function check(i) {
+    var it = ITEMS[i], st = state[i];
+    if (st.checked) return;
+    if (!nameVal()) {
+      nameInput.classList.add("need");
+      document.getElementById("name-msg").hidden = false;
+      nameInput.focus();
+      nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var ok = false, answerText;
+    if (it.type === "mc") {
+      if (st.sel == null) return;
+      ok = st.sel === it.answer;
+      answerText = it.options[it.answer];
+      var card = document.getElementById("q-" + i);
+      Array.prototype.forEach.call(card.querySelectorAll(".opt"), function (b) {
+        var k = Number(b.dataset.k);
+        b.disabled = true;
+        var tag = b.querySelector(".tag");
+        if (k === it.answer) { b.classList.add("is-good"); tag.textContent = "✓ Correct"; }
+        else if (k === st.sel) { b.classList.add("is-bad"); tag.textContent = "✗ Your answer"; }
+      });
+    } else {
+      var input = document.getElementById("in-" + i);
+      var val = norm(input.value);
+      ok = it.answers.indexOf(val) !== -1;
+      answerText = it.show;
+      input.disabled = true;
+      input.classList.add(ok ? "is-good" : "is-bad");
+    }
+    st.checked = true;
+    st.points = ok ? (st.hint ? 0.5 : 1) : 0;
+    document.getElementById("check-" + i).disabled = true;
+    document.getElementById("hint-btn-" + i).disabled = true;
+
+    var fb = document.getElementById("fb-" + i);
+    fb.hidden = false;
+    fb.className = "fb " + (ok ? "is-good" : "is-bad");
+    fb.innerHTML = "";
+    fb.appendChild(el("span", "fb-status", ok ? ("Correct · +" + fmt(st.points) + (st.points < 1 ? " (hint used)" : " point")) : "Not quite · 0 points"));
+    if (!ok) fb.appendChild(el("p", null, "Answer: " + answerText));
+    fb.appendChild(el("p", null, it.why));
+    updateMeter();
+  }
+
+  function updateMeter() {
+    var done = 0, score = 0;
+    var secScore = SECTIONS.map(function () { return { got: 0, done: 0, total: 0 }; });
+    ITEMS.forEach(function (it, i) {
+      secScore[it.sec].total += 1;
+      if (state[i].checked) {
+        done += 1; score += state[i].points;
+        secScore[it.sec].got += state[i].points;
+        secScore[it.sec].done += 1;
+      }
+    });
+    document.getElementById("progress-text").textContent = done + " of " + ITEMS.length + " answered";
+    document.getElementById("score-text").textContent = "Score " + fmt(score) + " / " + ITEMS.length;
+    document.getElementById("bar-fill").style.width = (done / ITEMS.length * 100) + "%";
+    secScore.forEach(function (s, si) {
+      document.getElementById("sec-score-" + si).textContent = fmt(s.got) + " / " + s.total;
+    });
+    if (done === ITEMS.length) showResult(score, secScore);
+  }
+
+  function showResult(score, secScore) {
+    var firstTime = resultBox.hidden;
+    resultBox.hidden = false;
+    document.getElementById("wa-link").href = "https://wa.me/?text=" + encodeURIComponent(resultText(score));
+    if (firstTime && !sent) sendResult(score);
+    document.getElementById("result-total").textContent = fmt(score) + " / " + ITEMS.length;
+    var list = document.getElementById("result-list");
+    list.innerHTML = "";
+    SECTIONS.forEach(function (s, si) {
+      var li = document.createElement("li");
+      li.appendChild(el("span", null, s.name));
+      li.appendChild(el("span", null, fmt(secScore[si].got) + " / " + secScore[si].total));
+      list.appendChild(li);
+    });
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.getElementById("restart").addEventListener("click", function () {
+    state = ITEMS.map(function () { return { sel: null, checked: false, hint: false, points: 0 }; });
+    resultBox.hidden = true;
+    sent = false;
+    document.getElementById("send-status").textContent = "";
+    build();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  build();
+})();
+</script>
+
+</body></html>
